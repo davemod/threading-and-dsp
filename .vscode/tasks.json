@@ -1,0 +1,59 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build lesson",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/build.py",
+        "${input:format}"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Prepare Standalone",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/build.py",
+        "Standalone",
+        "--launch"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Prepare VST3",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/build.py",
+        "VST3",
+        "--launch"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "format",
+      "type": "pickString",
+      "description": "Plugin format",
+      "options": [
+        "Standalone",
+        "VST3"
+      ],
+      "default": "Standalone"
+    }
+  ]
+}

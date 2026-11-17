@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch lesson",
+      "type": "lldb-dap",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/launch/${input:format}",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Prepare ${input:format}",
+      "debugAdapterExecutable": "${workspaceFolder}/.vscode/lldb-dap.sh"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "format",
+      "type": "pickString",
+      "description": "Plugin format",
+      "options": [
+        "Standalone",
+        "VST3"
+      ],
+      "default": "Standalone"
+    }
+  ]
+}
