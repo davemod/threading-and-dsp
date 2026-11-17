@@ -5,10 +5,10 @@
 #include "DspRack.h"
 #include "FilePlayer.h"
 
-class Lesson final : public ExampleProcessor
+class LessonProcessor final : public ExampleProcessor
 {
 public:
-    Lesson();
+    LessonProcessor();
     void prepareToPlay(double, int) override;
     void releaseResources() override;
     void processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
