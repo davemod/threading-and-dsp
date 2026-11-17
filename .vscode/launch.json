@@ -2,25 +2,27 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Launch lesson",
+      "name": "Standalone",
       "type": "lldb-dap",
       "request": "launch",
-      "program": "${workspaceFolder}/build/launch/${input:format}",
+      "program": "${workspaceFolder}/build/Lesson_artefacts/Debug/Standalone/Threading and DSP.app/Contents/MacOS/Threading and DSP",
+      "args": [],
       "cwd": "${workspaceFolder}",
-      "preLaunchTask": "Prepare ${input:format}",
+      "preLaunchTask": "Prepare Standalone",
       "debugAdapterExecutable": "${workspaceFolder}/.vscode/lldb-dap.sh"
-    }
-  ],
-  "inputs": [
+    },
     {
-      "id": "format",
-      "type": "pickString",
-      "description": "Plugin format",
-      "options": [
-        "Standalone",
-        "VST3"
+      "name": "VST3 (REAPER)",
+      "type": "lldb-dap",
+      "request": "launch",
+      "program": "/Applications/REAPER.app/Contents/MacOS/REAPER",
+      "args": [
+        "-newinst",
+        "${workspaceFolder}/build/launch/lesson.rpp"
       ],
-      "default": "Standalone"
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Prepare VST3",
+      "debugAdapterExecutable": "${workspaceFolder}/.vscode/lldb-dap.sh"
     }
   ]
 }

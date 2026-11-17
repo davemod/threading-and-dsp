@@ -20,10 +20,6 @@ target_sources(Lesson PRIVATE ${lesson_sources})
 target_compile_definitions(Lesson PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(Lesson PRIVATE juce::juce_dsp juce::juce_audio_utils PUBLIC juce::juce_recommended_config_flags)
 
-if(NOT TARGET AudioPluginHost)
-    add_subdirectory("${JUCE_SOURCE_DIR}/extras/AudioPluginHost" host EXCLUDE_FROM_ALL)
-endif()
-
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(samples "${CMAKE_CURRENT_BINARY_DIR}/samples")
 add_custom_command(OUTPUT "${samples}/long.wav" "${samples}/one-shot.wav"
