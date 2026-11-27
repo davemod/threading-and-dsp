@@ -14,6 +14,9 @@ public:
 
     ~FileLoader ()
     {
+        // Requests an exit and waits up to 500 ms.
+        // The file read does not check threadShouldExit(), so it may still be running.
+        // On timeout, JUCE may forcibly terminate it during a read or allocation.
         stopThread (500);
     }
 

@@ -4,14 +4,19 @@ void ThreadRacesExampleProcessor::inc()
 {
     double time;
     {
+        // Writes elapsed seconds into time when this scope ends.
         ScopedTimeMeasurement stm{ time };
         for (int i = 0; i < 10000; ++i)
         {
+            // With a plain int, enable one lock below to protect each increment.
+            // Both jobs must acquire the same lock before accessing the counter.
+            // juce::ScopedLock sl{ criticalSection };
             // juce::SpinLock::ScopedLockType sl{ spinLock };
-            counter++;
+            counter++; // ++counter when using juce::Atomic
         }
     }
     
+    // Each job reports its own elapsed time, including scheduling and contention.
     DBG ("Time: " + String (time * 1000.) + " ms");
 }
 
@@ -31,11 +36,11 @@ void ThreadRacesExampleProcessor::start()
                 startGate.signal();
             startGate.wait();
             inc();
-            // Publish the result after both increments have finished.
+            // Publish the result after both jobs have completed all 10,000 increments.
             if (finished.fetch_add(1) == 1)
             {
-                // result.store (counter);
-                // result.store(counter.get ()); // juce::Atomic
+                // result.store (counter); // plain int
+                // result.store (counter.get ()); // juce::Atomic
                 result.store(counter.load ()); // std::atomic
 
                 finished = 0;
