@@ -1,8 +1,8 @@
 #pragma once
-#include "MessageThread.h"
-#include "ThreadRaces.h"
-#include "AudioThread.h"
-#include "DspRack.h"
+#include "Examples/MessageThreadExampleProcessor.h"
+#include "Examples/ThreadRacesExampleProcessor.h"
+#include "Examples/AudioThreadExampleProcessor.h"
+#include "Examples/DspRackExampleProcessor.h"
 #include "FilePlayer.h"
 
 class LessonProcessor final : public ExampleProcessor
@@ -17,10 +17,10 @@ public:
     void setStateInformation(const void*, int) override;
 
     std::atomic<int> selected { -1 };
-    MessageThreadProcessor message;
-    ThreadRacesProcessor races;
-    AudioThreadProcessor audioThread;
-    DspRack rack;
+    MessageThreadExampleProcessor message;
+    ThreadRacesExampleProcessor races;
+    AudioThreadExampleProcessor audioThread;
+    DspRackExampleProcessor rack;
     std::array<ExampleProcessor*, 4> examples { &message, &races, &audioThread, &rack };
     std::unique_ptr<FilePlayer> player;
 private:

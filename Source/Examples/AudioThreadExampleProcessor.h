@@ -1,11 +1,11 @@
 #pragma once
-#include "ExampleProcessor.h"
-#include "SampleFile.h"
+#include "../ExampleProcessor.h"
+#include "../SampleFile.h"
 
-class AudioThreadProcessor final : public ExampleProcessor
+class AudioThreadExampleProcessor final : public ExampleProcessor
 {
 public:
-    AudioThreadProcessor() : ExampleProcessor("Audio Thread") {}
+    AudioThreadExampleProcessor() : ExampleProcessor("Audio Thread") {}
     static constexpr int maxVoices = 8;
     void trigger(juce::Point<float> centre);
     float playbackProgress(int slot) const { return voices[slot].progress.load(); }

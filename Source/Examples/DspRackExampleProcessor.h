@@ -1,10 +1,10 @@
 #pragma once
-#include "ExampleProcessor.h"
+#include "../ExampleProcessor.h"
 
-class DspRack final : public ExampleProcessor
+class DspRackExampleProcessor final : public ExampleProcessor
 {
 public:
-    DspRack() : ExampleProcessor("juce dsp") {}
+    DspRackExampleProcessor() : ExampleProcessor("juce dsp") {}
     void prepareToPlay(double, int) override;
     void releaseResources() override;
     void processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&) override;

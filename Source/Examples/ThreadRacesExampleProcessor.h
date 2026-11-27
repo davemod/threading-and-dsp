@@ -1,11 +1,11 @@
 #pragma once
-#include "ExampleProcessor.h"
+#include "../ExampleProcessor.h"
 
-class ThreadRacesProcessor final : public ExampleProcessor
+class ThreadRacesExampleProcessor final : public ExampleProcessor
 {
 public:
-    ThreadRacesProcessor() : ExampleProcessor("Thread Races and Deadlocks") {}
-    ~ThreadRacesProcessor() override;
+    ThreadRacesExampleProcessor() : ExampleProcessor("Thread Races and Deadlocks") {}
+    ~ThreadRacesExampleProcessor() override;
     void start();
     bool running() const { return busy.load(); }
     int lastResult() const { return result.load(); }

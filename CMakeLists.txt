@@ -15,7 +15,7 @@ endif()
 juce_add_plugin(Lesson PRODUCT_NAME "Threading and DSP" COMPANY_NAME "HfM"
     BUNDLE_ID de.hfm.threadinganddsp PLUGIN_MANUFACTURER_CODE Hfmu PLUGIN_CODE Tdsp
     FORMATS Standalone VST3 COPY_PLUGIN_AFTER_BUILD FALSE MICROPHONE_PERMISSION_ENABLED TRUE)
-file(GLOB lesson_sources CONFIGURE_DEPENDS Source/*.cpp)
+file(GLOB lesson_sources CONFIGURE_DEPENDS Source/*.cpp Source/Examples/*.cpp)
 target_sources(Lesson PRIVATE ${lesson_sources})
 target_compile_definitions(Lesson PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(Lesson PRIVATE juce::juce_dsp juce::juce_audio_utils PUBLIC juce::juce_recommended_config_flags)

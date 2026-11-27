@@ -12,9 +12,9 @@ The build uses the adjacent JUCE course checkout when available. Set `JUCE_DIR` 
 
 | Page | Source | Starting point |
 | --- | --- | --- |
-| Message Thread | `Source/MessageThread.cpp` | A button synchronously reads ten minutes of stereo WAV while the message thread drives the spinner. |
-| Thread Races and Deadlocks | `Source/ThreadRaces.cpp` | Two pool jobs call the same increment loop. Start resets the counter. Its unsynchronised accesses are an intentional C++ data race with undefined behaviour. The displayed total can vary or reach 20,000. |
-| Audio Thread | `Source/AudioThread.cpp` | Each click loads a five-second, 24-channel, 192 kHz one-shot. Stereo playback uses the first two channels. The audio callback reads the file, renders it, and destroys the finished voice. Play a backing track and compare the displayed load time with the block duration. |
-| juce dsp | `Source/DspRack.cpp` | Three serial slots accept the two-parameter processors in `Source/Phaser.cpp` and `Source/Delay.cpp`. |
+| Message Thread | `Source/Examples/MessageThreadExampleProcessor.cpp` | A button synchronously reads ten minutes of stereo WAV while the message thread drives the spinner. |
+| Thread Races and Deadlocks | `Source/Examples/ThreadRacesExampleProcessor.cpp` | Two pool jobs call the same increment loop. Start resets the counter. Its unsynchronised accesses are an intentional C++ data race with undefined behaviour. The displayed total can vary or reach 20,000. |
+| Audio Thread | `Source/Examples/AudioThreadExampleProcessor.cpp` | Each click loads a five-second, 24-channel, 192 kHz one-shot. Stereo playback uses the first two channels. The audio callback reads the file, renders it, and destroys the finished voice. Play a backing track and compare the displayed load time with the block duration. |
+| juce dsp | `Source/Examples/DspRackExampleProcessor.cpp` | Three serial slots accept the two-parameter processors in `Source/Phaser.cpp` and `Source/Delay.cpp`. |
 
 A fresh instance passes audio through. The host state stores the selected page, slot choices and effect parameters. In REAPER, save the lesson project to retain that state across launches.
