@@ -1,10 +1,18 @@
 #include "ThreadRacesExampleProcessor.h"
 #include "ThreadRacesExampleEditor.h"
-
 void ThreadRacesExampleProcessor::inc()
 {
-    for (int i = 0; i < 10000; ++i)
-        counter++;
+    double time;
+    {
+        ScopedTimeMeasurement stm{ time };
+        for (int i = 0; i < 10000; ++i)
+        {
+            // juce::SpinLock::ScopedLockType sl{ spinLock };
+            counter++;
+        }
+    }
+    
+    DBG ("Time: " + String (time * 1000.) + " ms");
 }
 
 void ThreadRacesExampleProcessor::start()
@@ -26,7 +34,10 @@ void ThreadRacesExampleProcessor::start()
             // Publish the result after both increments have finished.
             if (finished.fetch_add(1) == 1)
             {
-                result.store(counter);
+                // result.store (counter);
+                // result.store(counter.get ()); // juce::Atomic
+                result.store(counter.load ()); // std::atomic
+
                 finished = 0;
                 busy = false;
             }

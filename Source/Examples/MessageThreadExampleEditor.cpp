@@ -3,7 +3,21 @@
 MessageThreadExampleEditor::MessageThreadExampleEditor(MessageThreadExampleProcessor& p) : AudioProcessorEditor(p), processor(p)
 {
     addAndMakeVisible(load);
-    load.onClick = [this] { processor.loadLongFile(); repaint(); };
+    load.onClick = [this] { 
+        // juce::Thread::launch ([this](){
+        //     DBG ("HEY HOOOOOO");
+        //     processor.loadLongFile();
+        //     juce::MessageManagerLock mml;
+        //     repaint(); 
+        // });
+
+        // fileLoader = std::make_unique<FileLoader> ( [this](){ processor.loadLongFile (); });
+        fileLoaderPool.addJob ([this](){
+            processor.loadLongFile ();
+        });
+    };
+
+
     startTimerHz(60);
 }
 

@@ -1,6 +1,36 @@
 #pragma once
 #include "MessageThreadExampleProcessor.h"
 
+class FileLoader : public juce::Thread
+{
+public:
+    FileLoader (std::function<void()> functionToCall) 
+    :
+    juce::Thread ("FileLoaderThread"),
+    functionToCallOnThread (functionToCall)
+    {
+        startThread ();
+    }
+
+    ~FileLoader ()
+    {
+        stopThread (500);
+    }
+
+    void run () override
+    {
+        // while (! threadShouldExit ())
+        // {
+        // }
+
+        if (functionToCallOnThread)
+            functionToCallOnThread ();
+    }
+
+private:
+    std::function<void()> functionToCallOnThread;
+};
+
 class MessageThreadExampleEditor final : public juce::AudioProcessorEditor, private juce::Timer
 {
 public:
@@ -14,4 +44,7 @@ private:
     void timerCallback() override;
     MessageThreadExampleProcessor& processor;
     juce::TextButton load { "Load long file" };
+    
+    std::unique_ptr<FileLoader> fileLoader;
+    juce::ThreadPool fileLoaderPool{ juce::ThreadPoolOptions ().withThreadName ("FileLoaderPool") };
 };
