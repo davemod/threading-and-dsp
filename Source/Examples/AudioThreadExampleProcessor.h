@@ -17,20 +17,37 @@ public:
     std::atomic<float> lastLoadMs { 0 }, deadlineMs { 0 };
 
 private:
-    struct OneShotSound
+    struct OneShotSound : public juce::ReferenceCountedObject
     {
         OneShotSound();
+        using Ptr = juce::ReferenceCountedObjectPtr<OneShotSound>;
+        
         bool render(juce::AudioBuffer<float>&, double playbackRate);
         SampleFile file;
         double position = 0;
     };
     static constexpr float idle = -2.0f, requested = -1.0f;
-    struct Voice
+    class Voice
     {
-        std::unique_ptr<OneShotSound> sound; // Audio thread only.
-        juce::Point<float> centre;           // Message thread only.
+    public:
+        void prepareToPlay (double sampleRate, int maximumSamplesPerBlock);
+        void process (juce::AudioBuffer<float>& audio);
+        void releaseResources () {}
+
+        void setNewSound (OneShotSound::Ptr nSound);
+        OneShotSound::Ptr getNewSound ();
+
         std::atomic<float> progress { idle };
+        juce::Point<float> centre;           // Message thread only.
+
+    private:
+        OneShotSound::Ptr sound; // Audio thread only.
+        OneShotSound::Ptr newSound; // Audio thread only.
+        juce::SpinLock newSoundLock;
+
+        double sr{ 0 };
     };
+    
     std::array<Voice, maxVoices> voices;
     double playbackRate = 48000;
 

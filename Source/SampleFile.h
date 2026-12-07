@@ -1,5 +1,6 @@
 #pragma once
 #include <juce_audio_formats/juce_audio_formats.h>
+#include <limits>
 
 inline juce::File lessonFile(const juce::String& name)
 {
@@ -17,7 +18,7 @@ struct SampleFile
         if (!stream)
             return false;
         std::unique_ptr<juce::AudioFormatReader> reader(wav.createReaderFor(stream.release(), true));
-        if (!reader || reader->lengthInSamples <= 0 || reader->lengthInSamples > INT_MAX)
+        if (!reader || reader->lengthInSamples <= 0 || reader->lengthInSamples > std::numeric_limits<int> ().max ())
             return false;
 
         samples.setSize(static_cast<int>(reader->numChannels), static_cast<int>(reader->lengthInSamples));

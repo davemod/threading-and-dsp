@@ -15,7 +15,7 @@
       "name": "VST3 (REAPER)",
       "type": "lldb-dap",
       "request": "launch",
-      "program": "/Applications/REAPER.app/Contents/MacOS/REAPER",
+      "program": "/Applications/REAPER.app",
       "args": [
         "-newinst",
         "${workspaceFolder}/build/launch/lesson.rpp"
